@@ -1,96 +1,62 @@
-*Read this in other languages: [English](README.md), [한국어](README.ko.md), [Polski](README.pl.md)*
+*Read this in another language: [English](README.md), [한국어](README.ko.md)*
 
 # Kwang Beom Park
 
-**Senior Finance Manager (Finance Head) | Enterprise FinOps & Operations Transformation**  
-*Based in Warsaw, Poland*
+**Senior Finance Manager (Finance Head) · Finance transformation & process automation · Warsaw, Poland**
 
-> **Bridging Financial Governance & Hands-On Engineering**  
-> *Senior Finance Manager (Finance Head) driving ledger integrity, tax compliance, and automated operations across European business units.*  
-> `> "Building operational certainty from raw transaction evidence to executive reporting."`
+I lead business control, customer credit, collections, accounting team operations, and tax filings. I also build the tools this work needs, for data clean-up, month-end routines, and reporting.
 
-<p align="center">
-  <img src="assets/finops_ecosystem_blueprint.svg" width="100%" alt="Enterprise FinOps & Commercial Operations Ecosystem Blueprint">
-</p>
+I define the problem, the control rules, and the acceptance criteria. I build with AI coding tools and check the results before use.
 
-[LinkedIn Profile](https://www.linkedin.com/in/kwangbeompark) · [GitHub Repositories](https://github.com/KwangBeomPark?tab=repositories) · [Contact](mailto:park.kwangbeomi@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/kwangbeompark) · [Email](mailto:park.kwangbeomi@gmail.com)
 
 ---
 
-## 🏛️ Executive Summary & Leadership Philosophy
+## One example: how a decimal comma makes an amount 100 times larger
 
-I am a senior finance leader with comprehensive experience across **financial accounting, commercial business control, credit risk management, and tax compliance (VAT 23% / JPK_V7 / IFRS)** in multinational European operations.
+In Poland `12,34` means twelve point three four. A script that simply removes commas reads it as `1234` without an error. If only a few rows in a large file are affected, the total can still look plausible. [DataRefinery](https://github.com/KwangBeomPark/04_DataRefinery) handles it this way when you sum a file with the number format set to Polish:
 
-Alongside financial leadership, I operate with a distinct engineering mindset: **"Business problem first, technology second."** Rather than relying on rigid, multi-million-euro enterprise software or external IT outsourcing that rarely fits local operational nuances, I design and deploy lightweight, audit-ready automation pipelines directly from within the finance organization.
+| Value in the file | If commas and spaces are simply removed | DataRefinery |
+| :--- | ---: | ---: |
+| `1 234,56` | 123456 | **1234.56** |
+| `12,34` | 1234 | **12.34** |
+| `-7,50` | -750 | **-7.50** |
+| `12.34` (another format mixed in) | 12.34, with no warning | **Stops, names the value, and saves nothing** |
 
-### Core Leadership Tenets:
-- **Ledger-Grade Data Integrity**: Preventing transactional anomalies and calculation errors at the root level before they reach the general ledger.
-- **Pragmatic Internal Controls**: Designing automated preventive controls (e.g., approval matrices, visual field verification) that eliminate human error without administrative bureaucracy.
-- **TCO & Operational Agility**: Delivering robust, Non-Admin desktop pipelines that comply strictly with enterprise security policies and GDPR without requiring external cloud data export.
+The last row is the point. When a value does not fit the chosen format, the tool does not guess. A person decides.
 
 ---
 
-## 💼 Core Functional Portfolio Matrix (PL Suite)
+## Selected projects
 
-The **PL Suite (01–08)** and extended intelligence platforms represent an integrated operational ecosystem engineered to safeguard data integrity and eliminate operational friction across the entire financial cycle.
-
-| Functional Mandate | Solution | Focus & Key Operational Impact | Core Architecture |
+| Project | The problem | What it does | When work data leaves the PC |
 | :--- | :--- | :--- | :--- |
-| **I. Close Acceleration & Ledger Integrity** | [**04_DataRefinery**](https://github.com/KwangBeomPark/04_DataRefinery) | **In-Process DuckDB OLAP & European Decimal Guard**<br>Eliminates European decimal point/comma errors (`12,34` vs `12.34`) and normalizes complex promotion datasets for clean period-end settlement. | Python · PySide6 · DuckDB |
-| | [**06_Stepwise**](https://github.com/KwangBeomPark/06_Stepwise) | **Guarded ERP / SAP GUI Posting Engine**<br>Automates repetitive journal voucher and master data entry with OpenCV visual verification, preventing keying mistakes and duplicate postings. | Python · PySide6 · OpenCV |
-| | [**02_SwiftDeck**](https://github.com/KwangBeomPark/02_SwiftDeck) | **FinOps & Month-End Close Command Center**<br>Standardizes monthly close paths, VAT 23% reporting folders, and ERP SQL query shortcuts via a lightweight team hotkey interface. | AutoHotkey v2 · Portable INI |
-| **II. Internal Controls & Audit Readiness** | [**08_OutlookTemplate**](https://github.com/KwangBeomPark/08_OutlookTemplate) | **Delegation of Authority & CC Guard**<br>Enforces executive approval routing (Team Lead vs CFO) and pre-populates standardized HTML bodies to prevent omitted stakeholder copies. | AutoHotkey v2 · COM / UI Automation |
-| | [**05_FileOperation**](https://github.com/KwangBeomPark/05_FileOperation) | **Audit Evidence Archiving & Automated Folder Sync**<br>Preserves original file timestamps during format conversion and automates folder routing for accounting audit trails. | Python · PySide6 · Office COM |
-| | [**07_eml-viewer**](https://github.com/KwangBeomPark/07_eml-viewer) | **Email Evidence Sandbox & Inspection Viewer**<br>Opens `.eml` and `.msg` evidence independently of Office licenses, rendering HTML bodies faithfully while blocking remote tracking beacons. | Python · PySide6 · Qt WebEngine |
-| | [**01_ClipOCR-Pro**](https://github.com/KwangBeomPark/01_ClipOCR-Pro) | **On-Device OCR & Voucher Reconciliation**<br>Zero-cloud local screen capture and multi-language OCR (EN/KO/PL) for reconciling ERP screens against bank statements and invoices. | AutoHotkey v2 · Windows OCR |
-| **III. Executive Reporting Governance** | [**03_vba_PPT_Addin**](https://github.com/KwangBeomPark/03_vba_PPT_Addin) | **Board Reporting Governance & Confidential Dispatch**<br>Standardizes executive PowerPoint slide metrics, unit formats, and enables selective confidential slide email distribution. | Pure VBA · PowerPoint Add-in |
-| **IV. Commercial Market Intelligence** | [**09_Market_Retail_Intelligence**](https://github.com/KwangBeomPark/09_Market_Retail_Intelligence) | **E-Commerce Price Monitoring & Margin Defense**<br>Tracks daily retail prices, partner promotion agreements, and terms across Polish e-commerce platforms to protect gross margins. | Python · Data Pipeline |
+| [**DataRefinery**](https://github.com/KwangBeomPark/04_DataRefinery) | Exports arrive with broken rows, mixed encodings, and European number formats | Cleans the files and builds report-ready datasets with DuckDB | Only when you publish files to a shared folder |
+| [**SwiftDeck**](https://github.com/KwangBeomPark/02_SwiftDeck) | Every month-end needs the same folders, prompts, and standard text | Puts folders, saved prompts, and standard text behind hotkeys | Only when you click Translate: the text goes to Google |
+| [**PPT Add-in**](https://github.com/KwangBeomPark/03_vba_PPT_Addin) | Slides from several people never match | Aligns shapes and tables, unifies fonts, and lets you email selected slides for review | Only when you send the slides |
+| [**ClipOCR-Pro**](https://github.com/KwangBeomPark/01_ClipOCR-Pro) | Figures are locked in screenshots and scans | Captures the screen and runs on-device OCR in English, Korean, and Polish | Only when you run a translation: the image or text goes to Google |
+
+These apps also contact GitHub to look for new versions.
+
+More tools are in my [repositories](https://github.com/KwangBeomPark?tab=repositories).
 
 ---
 
-## 🛠️ Technical & Governance Competencies
+## How I build and check
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                          TECHNO-FINANCE TOOLKIT                             │
-├──────────────────────────────┬──────────────────────────────────────────────┤
-│ Financial Domain             │ IFRS · Polish Tax (VAT 23%, JPK_V7) · SOX    │
-│ & Governance                 │ Delegation of Authority · Balance Sheet Rec  │
-├──────────────────────────────┼──────────────────────────────────────────────┤
-│ Data Analysis                │ DuckDB (In-Process OLAP) · SQL · Excel VBA   │
-│ & Data Pipelines             │ Power Query · SQLite · Relational Joins      │
-├──────────────────────────────┼──────────────────────────────────────────────┤
-│ Automation & UI              │ Python 3.12+ · PySide6 (Qt) · AutoHotkey v2  │
-│                              │ OpenCV Computer Vision · Windows UI Auto     │
-├──────────────────────────────┼──────────────────────────────────────────────┤
-│ Security & Compliance        │ Official CA Authenticode Code Signing        │
-│                              │ Zero-Cloud GDPR Compliance · Non-Admin Ready │
-└──────────────────────────────┴──────────────────────────────────────────────┘
-```
-
-- **Engineering Governance**: All distributed executable packages are signed with an official Code Signing Certificate (Certum Open Source Developer CA), seamlessly passing **Windows 11 Smart App Control** and enterprise endpoint security.
-- **Offline-First Security**: Financial and operational data remains strictly on-device in volatile local memory, ensuring 100% compliance with corporate secrecy and European data privacy laws.
+- **Finance first.** Each project starts from a task that costs time or causes errors.
+- **AI writes much of the code. I set the controls and verify the results.** I define what must never happen, such as saving a total that includes an unreadable amount, and turn it into an automated test where possible.
+- **Verifiable.** GitHub Actions shows the automated check results for DataRefinery, SwiftDeck, and ClipOCR-Pro. All three publish code-signed installers with SHA-256 checksums.
+- **Built for finance users, not developers.** Every project has a README in English, Korean, and Polish.
 
 ---
 
-## 🌍 Regional Focus & Spoken Languages
+## Skills and languages
 
-- **Current Location**: Warsaw, Poland (Resident with deep understanding of local statutory accounting and business culture)
-- **Languages**:
-  - **Korean**: Native
-  - **English**: Fluent / Professional Business
-  - **Polish**: Basic
+- **Finance:** business control, credit and collections, accounting (IFRS), Polish tax filings (VAT, JPK_V7)
+- **Tools:** SQL and DuckDB, Python, Excel and Power Query, VBA, AutoHotkey
+- **Languages:** Korean (native), English (professional), Polish (basic)
 
 ---
 
-## 📬 Executive Contact
-
-- **LinkedIn**: [linkedin.com/in/kwangbeompark](https://www.linkedin.com/in/kwangbeompark)
-- **GitHub**: [@KwangBeomPark](https://github.com/KwangBeomPark)
-- **Email**: [park.kwangbeomi@gmail.com](mailto:park.kwangbeomi@gmail.com)
-
----
-
-<p align="center">
-  <em>Finance Leadership × Commercial Business Control × Data &amp; Process Automation</em>
-</p>
+*These are personal projects. They are not my employer's products, and the demos use synthetic sample data.*
